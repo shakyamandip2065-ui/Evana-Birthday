@@ -1,0 +1,1358 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+
+:root {
+    --burgundy: #4d1725;
+    --dark-burgundy: #2d0d17;
+    --wine: #702c3a;
+    --gold: #c9a45e;
+    --pale-gold: #ead5a6;
+    --cream: #fff8e9;
+    --paper: #f7eddd;
+    --ink: #4b2929;
+    --muted: #856c62;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(ellipse at 50% 10%, rgba(130, 61, 77, .5), transparent 48%),
+        linear-gradient(145deg, #240912, #4d1725 55%, #260b14);
+}
+
+button,
+a {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.scene {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 18px;
+    align-items: center;
+    justify-content: center;
+}
+
+.scene.active {
+    display: flex;
+    animation: sceneAppear .65s ease both;
+}
+
+@keyframes sceneAppear {
+    from { opacity: 0; transform: translateY(13px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* SHARED DETAILS */
+
+.eyebrow {
+    color: #a27b39;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+}
+
+.script-kicker {
+    color: #a27b39;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-style: italic;
+}
+
+.gold-button {
+    display: inline-flex;
+    min-height: 47px;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 27px;
+    border: 1px solid #c7a05b;
+    border-radius: 2px;
+    background: linear-gradient(135deg, #ead5a6, #c49b51);
+    color: #3d1720;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-decoration: none;
+    text-transform: uppercase;
+    box-shadow: 0 8px 20px rgba(45, 13, 23, .14);
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.gold-button:hover {
+    transform: translateY(-3px);
+    background: #fff3d7;
+    box-shadow: 0 12px 24px rgba(45, 13, 23, .2);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ENVELOPE - ORIGINAL STYLE */
+
+.envelope-stage {
+    position: relative;
+    display: flex;
+    width: min(760px, 96vw);
+    height: 570px;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+
+.envelope {
+    position: relative;
+    width: min(700px, 94vw);
+    height: 400px;
+    filter: drop-shadow(0 25px 28px rgba(0, 0, 0, .35));
+    perspective: 1000px;
+}
+
+.envelope-back {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    background: linear-gradient(135deg, #783748, #4d1725 55%, #35101c);
+}
+
+.letter {
+    position: absolute;
+    z-index: 2;
+    bottom: 15px;
+    left: 50%;
+    width: 88%;
+    height: 350px;
+    padding: 27px 42px;
+    overflow-y: auto;
+    transform: translateX(-50%);
+    border: 1px solid #ddc58f;
+    background: linear-gradient(145deg, #fffaf0, #f4e8d3);
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .12);
+    transition: height .9s ease, transform .9s ease;
+}
+
+.envelope.opened .letter {
+    z-index: 6;
+    height: 380px;
+    transform: translate(-50%, -24%);
+}
+
+.letter-small {
+    margin-bottom: 10px;
+    color: #a27b39;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.letter h2 {
+    margin-bottom: 12px;
+    color: var(--burgundy);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 5vw, 39px);
+    font-weight: 600;
+}
+
+.letter-divider {
+    width: 75px;
+    height: 1px;
+    margin: 15px auto;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+.letter p {
+    max-width: 470px;
+    margin: 12px auto;
+    color: #654b42;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.55;
+}
+
+.letter-signature {
+    margin-top: 17px;
+    color: #9c7439;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-style: italic;
+}
+
+.letter-button {
+    margin-top: 15px;
+}
+
+.envelope-front {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    border-radius: 5px;
+    background: linear-gradient(145deg, #8a4050, #5b1e30 60%, #3a101e);
+    clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-flap {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    transform-origin: top;
+    border-radius: 5px;
+    background: linear-gradient(145deg, #a05260, #672538);
+    clip-path: polygon(0 0, 100% 0, 50% 55%);
+    transition: transform .8s ease, z-index .1s .4s;
+}
+
+.envelope.opened .envelope-flap {
+    z-index: 1;
+    transform: rotateX(180deg);
+}
+
+.envelope-seal {
+    position: absolute;
+    z-index: 7;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    width: 76px;
+    height: 76px;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    border: 3px double #f4d99e;
+    border-radius: 50%;
+    background: radial-gradient(circle, #d9b56c, #a77a35);
+    color: #4d1725;
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .3);
+    transition: .35s ease;
+}
+
+.envelope-seal:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.hidden-seal {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.envelope-hint {
+    position: absolute;
+    right: 0;
+    bottom: 25px;
+    left: 0;
+    color: #e7c98f;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* SCENE 2 - EDITORIAL INVITATION */
+
+.invitation-layout {
+    position: relative;
+    display: grid;
+    width: min(1050px, 96vw);
+    min-height: 690px;
+    grid-template-columns: 75px 1fr 75px;
+    overflow: hidden;
+    border: 1px solid #d1b478;
+    background:
+        radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, .8), transparent 60%),
+        linear-gradient(135deg, #fffaf0, #f1e4cf);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, .3);
+}
+
+.invitation-layout::before {
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(177, 135, 66, .5);
+    content: "";
+    pointer-events: none;
+}
+
+.invitation-side {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 0;
+    writing-mode: vertical-rl;
+    color: #a27b39;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.side-number {
+    transform: rotate(180deg);
+}
+
+.side-vertical {
+    opacity: .7;
+}
+
+.invitation-side-right {
+    transform: rotate(180deg);
+}
+
+.invitation-main {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 52px 28px 35px;
+    text-align: center;
+}
+
+.invitation-topline {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    color: #9a7339;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.topline-star {
+    color: #c49b51;
+    font-size: 17px;
+}
+
+.invitation-heading {
+    margin-top: 43px;
+}
+
+.invitation-heading h1 {
+    margin-top: -5px;
+    color: var(--burgundy);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(65px, 10vw, 105px);
+    font-weight: 500;
+    line-height: .98;
+    letter-spacing: -4px;
+}
+
+.invitation-heading h2 {
+    margin-top: 12px;
+    color: #9a7339;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(21px, 3.5vw, 31px);
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.invitation-art {
+    position: relative;
+    display: flex;
+    width: 205px;
+    height: 205px;
+    align-items: center;
+    justify-content: center;
+    margin: 28px auto 20px;
+}
+
+.art-ring {
+    position: absolute;
+    border: 1px solid rgba(181, 139, 67, .55);
+    border-radius: 50%;
+}
+
+.ring-one {
+    inset: 8px;
+}
+
+.ring-two {
+    inset: 20px;
+    border-style: dashed;
+    opacity: .7;
+}
+
+.art-center {
+    display: flex;
+    width: 135px;
+    height: 135px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #c9a45e;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #67283a, #35101c);
+    box-shadow: 0 12px 24px rgba(69, 24, 37, .2);
+}
+
+.art-star {
+    color: #e7c98f;
+    font-size: 15px;
+}
+
+.art-eight {
+    color: #f6e5bd;
+    font-family: 'Playfair Display', serif;
+    font-size: 61px;
+    line-height: .95;
+}
+
+.art-caption {
+    margin-top: 5px;
+    color: #e7c98f;
+    font-size: 7px;
+    letter-spacing: 2px;
+}
+
+.art-spark {
+    position: absolute;
+    color: #b68c4a;
+    font-size: 23px;
+}
+
+.spark-a { top: 12px; left: 20px; }
+.spark-b { right: 10px; bottom: 36px; }
+.spark-c { bottom: 10px; left: 35px; }
+
+.invitation-message {
+    max-width: 450px;
+    margin: 0 auto 23px;
+}
+
+.invitation-message p {
+    margin: 8px 0;
+    color: #765e51;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.35;
+}
+
+.message-rule {
+    display: block;
+    width: 55px;
+    height: 1px;
+    margin: 14px auto;
+    background: #c9a45e;
+}
+
+.invitation-footer {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 0 0 24px;
+    color: #a27b39;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.footer-heart {
+    font-size: 17px;
+}
+
+.invitation-main .gold-button {
+    margin-top: auto;
+}
+
+/* SCENE 3 - SAVE THE DATE POSTER */
+
+.date-layout {
+    position: relative;
+    width: min(760px, 95vw);
+    padding: 48px clamp(22px, 6vw, 70px) 45px;
+    overflow: hidden;
+    border: 1px solid #d2b578;
+    background:
+        radial-gradient(circle at 50% 38%, rgba(255, 255, 255, .13), transparent 45%),
+        linear-gradient(145deg, #682a3b, #3b1220 72%);
+    text-align: center;
+    box-shadow: 0 25px 65px rgba(0, 0, 0, .32);
+}
+
+.date-layout::before,
+.date-layout::after {
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(222, 192, 132, .48);
+    content: "";
+    pointer-events: none;
+}
+
+.date-layout::after {
+    inset: 19px;
+    border-color: rgba(222, 192, 132, .18);
+}
+
+.date-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.date-top .eyebrow {
+    color: #e4c88f;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.date-top-star {
+    color: #e6c98e;
+    font-size: 18px;
+}
+
+.date-heading {
+    position: relative;
+    z-index: 1;
+    margin: 48px 0 28px;
+}
+
+.date-heading .script-kicker {
+    color: #e7c98f;
+}
+
+.date-heading h2 {
+    margin: 3px 0 8px;
+    color: #fff4dc;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 65px);
+    font-weight: 500;
+}
+
+.date-intro {
+    color: #e3cda9;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+}
+
+.date-display {
+    position: relative;
+    z-index: 1;
+    max-width: 470px;
+    margin: 0 auto;
+    padding: 25px 20px 20px;
+    border-top: 1px solid rgba(226, 198, 143, .7);
+    border-bottom: 1px solid rgba(226, 198, 143, .7);
+}
+
+.date-month {
+    color: #e9d2a4;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.date-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 7px 0 0;
+}
+
+.date-number {
+    color: #fff4dc;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(105px, 18vw, 160px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -8px;
+}
+
+.date-year {
+    align-self: flex-end;
+    margin-bottom: 23px;
+    color: #e2c38b;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+    writing-mode: vertical-rl;
+}
+
+.date-bottom-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin-top: 7px;
+    color: #e8cc93;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+}
+
+.date-bottom-line span {
+    font-size: 12px;
+}
+
+.date-detail-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    max-width: 470px;
+    align-items: center;
+    justify-content: center;
+    margin: 30px auto 22px;
+    padding: 18px 10px;
+    border: 1px solid rgba(222, 192, 132, .3);
+    background: rgba(255, 248, 233, .055);
+}
+
+.date-detail {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.detail-icon {
+    color: #e5c88f;
+    font-size: 23px;
+}
+
+.detail-label {
+    color: #d9bb83;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.date-detail strong {
+    color: #fff3d8;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.date-detail-divider {
+    width: 1px;
+    height: 58px;
+    background: rgba(222, 192, 132, .4);
+}
+
+.date-closing {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 22px;
+    color: #e7cfa9;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+}
+
+.date-layout .gold-button {
+    position: relative;
+    z-index: 1;
+}
+
+/* SCENE 4 - RESTAURANT INVITATION */
+
+.location-layout {
+    position: relative;
+    width: min(850px, 95vw);
+    padding: 44px clamp(20px, 5vw, 55px) 38px;
+    overflow: hidden;
+    border: 1px solid #d1b478;
+    background: linear-gradient(135deg, #fffaf0, #f0e2cc);
+    text-align: center;
+    box-shadow: 0 25px 65px rgba(0, 0, 0, .3);
+}
+
+.location-layout::before {
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(177, 135, 66, .5);
+    content: "";
+    pointer-events: none;
+}
+
+.location-header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.location-header .eyebrow {
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.location-header-star {
+    color: #b48b49;
+    font-size: 17px;
+}
+
+.location-title {
+    position: relative;
+    z-index: 1;
+    margin: 35px 0 25px;
+}
+
+.location-title h2 {
+    margin: 0;
+    color: var(--burgundy);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 7vw, 58px);
+    font-weight: 500;
+}
+
+.location-title > p:last-child {
+    margin-top: 8px;
+    color: #80695a;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+}
+
+.restaurant-panel {
+    position: relative;
+    z-index: 1;
+    max-width: 570px;
+    margin: 0 auto;
+    padding: 29px 20px 27px;
+    border: 1px solid #c6a15e;
+    outline: 1px solid rgba(198, 161, 94, .4);
+    outline-offset: -7px;
+    background:
+        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, .12), transparent 45%),
+        linear-gradient(145deg, #682a3b, #37111e);
+    box-shadow: 0 13px 28px rgba(65, 22, 33, .2);
+}
+
+.restaurant-number {
+    color: #e8ce9b;
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+.restaurant-ornament {
+    margin: 12px 0 5px;
+    color: #e8ce9b;
+    font-size: 17px;
+}
+
+.restaurant-icon {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 13px;
+    border: 1px solid rgba(232, 206, 155, .65);
+    border-radius: 50%;
+    color: #f1d9a9;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+}
+
+.restaurant-label {
+    color: #d8b97f;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+}
+
+.restaurant-panel h3 {
+    margin: 10px 0;
+    color: #fff2d8;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 500;
+    line-height: 1.13;
+}
+
+.restaurant-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 14px auto;
+    color: #e8ce9b;
+}
+
+.restaurant-divider::before,
+.restaurant-divider::after {
+    width: 50px;
+    height: 1px;
+    background: rgba(232, 206, 155, .55);
+    content: "";
+}
+
+.restaurant-address {
+    color: #e9d7b7;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 20px;
+    padding: 12px 18px;
+    border: 1px solid #d7b879;
+    color: #f1d9a9;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.map-link:hover {
+    background: #e4c88f;
+    color: #3d1720;
+}
+
+.location-bottom {
+    position: relative;
+    z-index: 1;
+    margin: 24px auto 10px;
+}
+
+.contact-heading {
+    margin-bottom: 10px;
+    color: #a27b39;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.contact-numbers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.contact-numbers a {
+    color: var(--burgundy);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.contact-numbers a:hover {
+    color: #a27b39;
+}
+
+.contact-separator {
+    color: #b48b49;
+    font-size: 10px;
+}
+
+.location-closing {
+    position: relative;
+    z-index: 1;
+    margin: 12px 0 20px;
+    color: #80695a;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+}
+
+/* SCENE 5 - CAKE */
+
+.content-card {
+    position: relative;
+    width: min(650px, 94vw);
+    padding: 48px 38px;
+    overflow: hidden;
+    border: 1px solid var(--gold);
+    outline: 1px solid rgba(234, 213, 166, .35);
+    outline-offset: 7px;
+    border-radius: 4px;
+    background: linear-gradient(145deg, #fffdf7, #f3e8d5);
+    text-align: center;
+    box-shadow: 0 25px 65px rgba(0, 0, 0, .3);
+}
+
+.content-card::before,
+.content-card::after {
+    position: absolute;
+    color: #c9a45e;
+    font-size: 20px;
+    opacity: .65;
+    content: "✦";
+}
+
+.content-card::before {
+    top: 17px;
+    left: 20px;
+}
+
+.content-card::after {
+    right: 20px;
+    bottom: 17px;
+}
+
+.gold-line {
+    width: 75px;
+    height: 1px;
+    margin: 19px auto;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+.section-title {
+    margin: 10px 0;
+    color: var(--burgundy);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 43px);
+    font-weight: 500;
+}
+
+.subheading {
+    margin: 10px 0 27px;
+    color: var(--muted);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-style: italic;
+}
+
+.cake-area {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    margin: 10px auto 0;
+}
+
+.cake-glow {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    width: 260px;
+    height: 190px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse, rgba(220, 174, 91, .2), transparent 70%);
+}
+
+.cake {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    width: 280px;
+    transform: translateX(-50%);
+}
+
+.cake-top {
+    position: relative;
+    z-index: 2;
+    width: 270px;
+    height: 32px;
+    border: 2px solid #d8ad78;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #fff0d9, #e5c5a2);
+}
+
+.cake-body {
+    position: relative;
+    width: 270px;
+    height: 108px;
+    margin-top: -14px;
+    border: 2px solid #d8ad78;
+    border-top: 0;
+    border-radius: 0 0 18px 18px;
+    background: linear-gradient(90deg, #642537, #8c4050 48%, #592030);
+    box-shadow: 0 10px 18px rgba(70, 20, 33, .2);
+}
+
+.cake-drip {
+    position: absolute;
+    top: -4px;
+    width: 30px;
+    height: 20px;
+    border-radius: 0 0 15px 15px;
+    background: #fff0d9;
+}
+
+.drip-one { left: 40px; }
+.drip-two { left: 120px; height: 25px; }
+.drip-three { right: 38px; }
+
+.cake-decoration {
+    position: absolute;
+    inset: 35px 0 auto;
+    color: #f2d69d;
+    font-size: 18px;
+    text-align: center;
+    letter-spacing: 12px;
+}
+
+.cake-plate {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    width: 315px;
+    height: 17px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: linear-gradient(#fff0d9, #cda86c);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .12);
+}
+
+/* THREE CANDLES AND SEPARATE 8TH NUMBER */
+
+.candles {
+    position: absolute;
+    z-index: 4;
+    bottom: 137px;
+    left: 50%;
+    display: flex;
+    width: 250px;
+    height: 120px;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 20px;
+    transform: translateX(-50%);
+}
+
+.plain-candle {
+    position: relative;
+    width: 22px;
+    height: 75px;
+    flex: 0 0 22px;
+    border-radius: 4px 4px 2px 2px;
+    background: repeating-linear-gradient(
+        135deg,
+        #fff1d5 0,
+        #fff1d5 6px,
+        #d8b56d 6px,
+        #d8b56d 10px
+    );
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .15);
+}
+
+.number-eight {
+    position: relative;
+    display: flex;
+    width: 55px;
+    height: 75px;
+    flex: 0 0 55px;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+.eight-number {
+    color: #d0a653;
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    font-weight: 700;
+    line-height: 1;
+    text-shadow: 0 2px 4px rgba(90, 45, 20, .15);
+}
+
+.plain-flame {
+    position: absolute;
+    top: -26px;
+    left: 50%;
+    width: 15px;
+    height: 23px;
+    transform: translateX(-50%);
+    border-radius: 50% 50% 45% 45%;
+    background: linear-gradient(to top, #ff8a24, #ffe6a0);
+    box-shadow: 0 0 12px rgba(255, 170, 54, .8);
+    animation: flameDance .65s ease-in-out infinite alternate;
+}
+
+@keyframes flameDance {
+    from { transform: translateX(-50%) rotate(-5deg) scale(.94); }
+    to { transform: translateX(-50%) rotate(5deg) scale(1.08); }
+}
+
+.flame-off {
+    opacity: 0;
+    transform: translateX(-50%) scale(.2);
+    animation: none;
+}
+
+#wishMessage {
+    min-height: 28px;
+    margin: 5px auto 15px;
+    color: #84654f;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+}
+
+/* FINAL THANK-YOU ENVELOPE */
+
+.final-scene {
+    position: relative;
+}
+
+.final-stage {
+    overflow: visible;
+}
+
+.final-letter {
+    border-color: #d2b16f;
+    background: linear-gradient(145deg, #fffaf0, #f0dfbf);
+}
+
+.final-letter h2 {
+    color: var(--burgundy);
+}
+
+.sparkle {
+    position: absolute;
+    z-index: 8;
+    color: #f2d391;
+    font-size: 24px;
+    animation: sparkleGlow 2s ease-in-out infinite alternate;
+}
+
+.sparkle-one { top: 65px; left: 35px; }
+.sparkle-two { top: 110px; right: 20px; animation-delay: .4s; }
+.sparkle-three { bottom: 75px; left: 20px; animation-delay: .8s; }
+.sparkle-four { right: 45px; bottom: 55px; animation-delay: 1.2s; }
+
+@keyframes sparkleGlow {
+    from { opacity: .35; transform: scale(.7) rotate(0); }
+    to { opacity: 1; transform: scale(1.2) rotate(35deg); }
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 700px) {
+    .invitation-layout {
+        grid-template-columns: 35px 1fr 35px;
+        min-height: 650px;
+    }
+
+    .invitation-main {
+        padding: 42px 10px 30px;
+    }
+
+    .invitation-topline {
+        gap: 8px;
+        font-size: 6px;
+        letter-spacing: 1px;
+    }
+
+    .invitation-heading {
+        margin-top: 35px;
+    }
+
+    .invitation-heading h1 {
+        font-size: clamp(58px, 14vw, 85px);
+    }
+
+    .invitation-heading h2 {
+        font-size: 19px;
+        letter-spacing: 3px;
+    }
+
+    .invitation-art {
+        width: 175px;
+        height: 175px;
+        margin: 20px auto 15px;
+    }
+
+    .art-center {
+        width: 118px;
+        height: 118px;
+    }
+
+    .art-eight {
+        font-size: 53px;
+    }
+
+    .invitation-message p {
+        font-size: 19px;
+    }
+
+    .date-layout {
+        padding: 40px 22px;
+    }
+
+    .date-top {
+        gap: 8px;
+    }
+
+    .date-top .eyebrow {
+        font-size: 6px;
+        letter-spacing: 1.5px;
+    }
+
+    .date-heading {
+        margin-top: 38px;
+    }
+
+    .date-detail strong {
+        font-size: 15px;
+    }
+
+    .location-layout {
+        padding: 38px 18px 32px;
+    }
+
+    .location-header {
+        gap: 8px;
+    }
+
+    .location-header .eyebrow {
+        font-size: 6px;
+        letter-spacing: 1.4px;
+    }
+
+    .contact-numbers {
+        flex-wrap: wrap;
+        gap: 9px;
+    }
+}
+
+@media (max-width: 600px) {
+    .scene {
+        padding: 22px 13px;
+    }
+
+    .envelope-stage {
+        width: 96vw;
+        height: 455px;
+    }
+
+    .envelope {
+        width: 94vw;
+        height: 290px;
+    }
+
+    .letter {
+        width: 90%;
+        height: 270px;
+        padding: 20px 16px;
+    }
+
+    .envelope.opened .letter {
+        height: 330px;
+        transform: translate(-50%, -20%);
+    }
+
+    .letter h2 {
+        font-size: 27px;
+    }
+
+    .letter p {
+        font-size: 17px;
+    }
+
+    .letter-signature {
+        font-size: 17px;
+    }
+
+    .envelope-seal {
+        width: 65px;
+        height: 65px;
+        font-size: 25px;
+    }
+
+    .content-card {
+        padding: 42px 22px;
+    }
+
+    .cake-area {
+        transform: scale(.88);
+        transform-origin: center top;
+        margin-bottom: -30px;
+    }
+
+    .sparkle-one { left: 4px; }
+    .sparkle-two { right: 3px; }
+
+    .date-number {
+        font-size: 112px;
+    }
+
+    .date-year {
+        font-size: 25px;
+    }
+
+    .date-detail-row {
+        padding: 15px 5px;
+    }
+
+    .date-detail strong {
+        font-size: 13px;
+    }
+
+    .date-closing {
+        font-size: 18px;
+    }
+
+    .restaurant-panel {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .contact-numbers a {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .content-card {
+        padding: 36px 17px;
+    }
+
+    .letter {
+        padding: 18px 12px;
+    }
+
+    .letter p {
+        font-size: 16px;
+    }
+
+    .envelope.opened .letter {
+        height: 320px;
+    }
+
+    .cake-area {
+        transform: scale(.78);
+        margin-bottom: -55px;
+    }
+
+    .date-number {
+        font-size: 95px;
+    }
+
+    .date-month {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .date-detail strong {
+        font-size: 12px;
+    }
+}
